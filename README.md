@@ -1,8 +1,18 @@
 # Session Stats for Raycast
 
-- **Session Categories** shows today's category and break durations with colored rings for each share of tracked time. Hover over a category to see its change from yesterday, or over the focus-to-break ratio to see both totals. At two-thirds width, the first three stats fit on one page.
-- **Session Week** charts focus and break time over the last seven local calendar days, with the daily averages. Choose half width or larger to see both charts together.
-- **Session Daily Report** opens from any card. Use ⌘← and ⌘→ to browse days and see the full category breakdown.
+## Session Categories
+
+See today's category and break durations, their shares of tracked time, and the focus-to-break ratio. Hover over a category to see its change from yesterday. Choose two-thirds width or larger to see the first three stats together.
+
+![Session Categories in Raycast with colored rings for 4h 34m in General (92%) and 22m of breaks (8%), plus a 12.0 to 1 focus-to-break ratio](docs/screenshots/session-categories.png)
+
+## Session Week
+
+See focus and break trends over the last seven local calendar days. Choose half width or larger to see both charts together.
+
+![Session Week showing seven-day focus and break charts, with averages of 2h 24m of focus and 38m of breaks per day](docs/screenshots/session-week.png)
+
+Open **Session Daily Report** from either card for the full category breakdown. Use ⌘← and ⌘→ to browse days.
 
 ## Install locally
 
