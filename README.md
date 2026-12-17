@@ -1,5 +1,7 @@
 # Session Stats for Raycast
 
+Unofficial Raycast widgets for Session, the macOS focus timer. [Official Session website](https://www.stayinsession.com/)
+
 ## Session Categories
 
 See today's category and break durations, their shares of tracked time, and the focus-to-break ratio. Hover over a category to see its change from yesterday. Choose two-thirds width or larger to see the first three stats together.
