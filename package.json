@@ -18,6 +18,66 @@
       "title": "Session Daily Report",
       "description": "Browse daily focus, breaks, and the category breakdown.",
       "mode": "view"
+    },
+    {
+      "name": "start-timer",
+      "title": "Start Session Timer",
+      "description": "Start a focus timer with Session's default duration.",
+      "mode": "no-view"
+    },
+    {
+      "name": "start-previous-timer",
+      "title": "Start Previous Session Timer",
+      "description": "Start a focus timer using your previous intention.",
+      "mode": "no-view"
+    },
+    {
+      "name": "pause-timer",
+      "title": "Pause Session Timer",
+      "description": "Pause the active focus timer.",
+      "mode": "no-view"
+    },
+    {
+      "name": "resume-timer",
+      "title": "Resume Session Timer",
+      "description": "Resume a paused focus timer.",
+      "mode": "no-view"
+    },
+    {
+      "name": "add-five-minutes",
+      "title": "Add 5 Minutes to Session Timer",
+      "description": "Extend a focus timer or break by five minutes.",
+      "mode": "no-view"
+    },
+    {
+      "name": "remove-five-minutes",
+      "title": "Remove 5 Minutes from Session Timer",
+      "description": "Shorten a focus timer or break by five minutes.",
+      "mode": "no-view"
+    },
+    {
+      "name": "take-break",
+      "title": "Take a Session Break",
+      "description": "Start a break from an idle or active focus timer.",
+      "mode": "no-view"
+    },
+    {
+      "name": "finish-timer",
+      "title": "Finish Session Timer",
+      "description": "Finish the active focus session and save your progress.",
+      "mode": "no-view"
+    },
+    {
+      "name": "abandon-timer",
+      "title": "Abandon Session Timer",
+      "description": "Discard the current focus session or break.",
+      "mode": "no-view"
+    },
+    {
+      "name": "timer-status",
+      "title": "Show Session Timer Status",
+      "description": "Show the current timer state and remaining time.",
+      "mode": "no-view"
     }
   ],
   "widgets": [
