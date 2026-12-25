@@ -20,18 +20,18 @@ Open **Session Daily Report** from either card for the full category breakdown. 
 
 Search for any of these commands directly in Raycast. They run without opening a Raycast view and can be assigned individual hotkeys. Each command checks Session's current timer state before acting.
 
-| Raycast command | Idle | Focusing | Paused | Break |
-| --- | :---: | :---: | :---: | :---: |
-| Start Session Timer | ✓ | | | |
-| Start Previous Session Timer | ✓ | | | |
-| Pause Session Timer | | ✓ | | |
-| Resume Session Timer | | | ✓ | |
-| Add 5 Minutes to Session Timer | | ✓ | ✓ | ✓ |
-| Remove 5 Minutes from Session Timer | | ✓ | ✓ | ✓ |
-| Take a Session Break | ✓ | ✓ | ✓ | |
-| Finish Session Timer | | ✓ | ✓ | |
-| Abandon Session Timer | | ✓ | ✓ | ✓ |
-| Show Session Timer Status | ✓ | ✓ | ✓ | ✓ |
+| Raycast command | Idle | Focusing | Focus ended | Paused | Break | Break ended |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Start Session Timer | ✓ | | | | | ✓ |
+| Start Previous Session Timer | ✓ | | | | | ✓ |
+| Pause Session Timer | | ✓ | ✓ | | | |
+| Resume Session Timer | | | | ✓ | | |
+| Add 5 Minutes to Session Timer | | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Remove 5 Minutes from Session Timer | | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Take a Session Break | ✓ | ✓ | ✓ | ✓ | | |
+| Finish Session Timer | | ✓ | ✓ | ✓ | | |
+| Abandon Session Timer | | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Show Session Timer Status | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 Timer commands use Session's [URL scheme](https://www.stayinsession.com/learn/session-url-scheme) and native Apple Shortcuts actions. Session Pro is required for the URL scheme, and the Shortcuts actions require Session 2.10 or later. Abandon discards the current timer's progress.
 

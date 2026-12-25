@@ -14,8 +14,10 @@ const shortcuts = {
 const stateLabels = {
   idle: "Idle",
   session: "Focusing",
+  session_end: "Focus ended",
   session_paused: "Paused",
   rest: "On a break",
+  rest_end: "Break ended",
 };
 
 type TimerState = keyof typeof stateLabels;
@@ -26,13 +28,13 @@ type TimerAction = {
 };
 
 const actions = {
-  start: { states: ["idle"], path: "start", message: "Start requested" },
-  startPrevious: { states: ["idle"], path: "start-previous", message: "Previous session requested" },
-  pause: { states: ["session"], path: "pause", message: "Pause requested" },
+  start: { states: ["idle", "rest_end"], path: "start", message: "Start requested" },
+  startPrevious: { states: ["idle", "rest_end"], path: "start-previous", message: "Previous session requested" },
+  pause: { states: ["session", "session_end"], path: "pause", message: "Pause requested" },
   resume: { states: ["session_paused"], path: "pause", message: "Resume requested" },
-  break: { states: ["idle", "session", "session_paused"], path: "break", message: "Break requested" },
-  finish: { states: ["session", "session_paused"], path: "finish", message: "Finish requested" },
-  abandon: { states: ["session", "session_paused", "rest"], path: "abandon", message: "Abandon requested" },
+  break: { states: ["idle", "session", "session_end", "session_paused"], path: "break", message: "Break requested" },
+  finish: { states: ["session", "session_end", "session_paused"], path: "finish", message: "Finish requested" },
+  abandon: { states: ["session", "session_end", "session_paused", "rest", "rest_end"], path: "abandon", message: "Abandon requested" },
 } satisfies Record<string, TimerAction>;
 
 async function runShortcut(name: string): Promise<string> {
@@ -107,7 +109,7 @@ export async function runTimerAction(action: keyof typeof actions): Promise<void
 
 export async function adjustTimer(direction: "add" | "remove"): Promise<void> {
   try {
-    await requireState(["session", "session_paused", "rest"]);
+    await requireState(["session", "session_end", "session_paused", "rest", "rest_end"]);
     await runShortcut(shortcuts[direction]);
     const seconds = await readRemaining();
     await showHUD(`Session · ${remainingLabel(seconds)}`);
