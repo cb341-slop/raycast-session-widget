@@ -22,13 +22,13 @@
     {
       "name": "start-timer",
       "title": "Start Session Timer",
-      "description": "Start a focus timer with Session's default duration.",
+      "description": "Start a default focus timer, stopping any active break first. Resume a paused timer.",
       "mode": "no-view"
     },
     {
       "name": "start-previous-timer",
       "title": "Start Previous Session Timer",
-      "description": "Start a focus timer using your previous intention.",
+      "description": "Start with your previous intention, stopping any active break first. Resume a paused timer.",
       "mode": "no-view"
     },
     {
@@ -40,7 +40,8 @@
     {
       "name": "resume-timer",
       "title": "Resume Session Timer",
-      "description": "Resume a paused focus timer.",
+      "description": "Unpause the current focus timer.",
+      "keywords": ["unpause"],
       "mode": "no-view"
     },
     {

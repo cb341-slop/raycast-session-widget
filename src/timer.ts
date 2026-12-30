@@ -1,5 +1,6 @@
 import { showHUD, showToast, Toast } from "@raycast/api";
 import { execFile } from "node:child_process";
+import { setTimeout as delay } from "node:timers/promises";
 import { promisify } from "node:util";
 
 const run = promisify(execFile);
@@ -80,12 +81,37 @@ function remainingLabel(seconds: number): string {
   return `${minutes}:${remainder} ${seconds < 0 ? "overtime" : "remaining"}`;
 }
 
-async function requireState(allowed: TimerState[]): Promise<TimerState> {
-  const state = await readState();
+function requireState(state: TimerState, allowed: TimerState[]): void {
   if (!allowed.includes(state)) {
     throw new Error(`Session is ${stateLabels[state].toLowerCase()}.`);
   }
-  return state;
+}
+
+async function openSession(path: string): Promise<void> {
+  await run("/usr/bin/open", ["-g", `session:///${path}`], { timeout: 10_000 });
+}
+
+async function stopBreak(): Promise<TimerState> {
+  await openSession(actions.abandon.path);
+  // macOS can finish opening the URL before Session has stopped the break.
+  for (let attempt = 0; attempt < 6; attempt++) {
+    await delay(150);
+    const state = await readState();
+    if (state !== "rest") return state;
+  }
+  throw new Error("Session is still on a break. Try starting again.");
+}
+
+async function prepareAction(action: keyof typeof actions): Promise<TimerAction> {
+  let state = await readState();
+  if (action === "start" || action === "startPrevious") {
+    if (state === "session_paused") return actions.resume;
+    if (state === "rest") state = await stopBreak();
+  }
+
+  const command = actions[action];
+  requireState(state, command.states);
+  return command;
 }
 
 async function reportFailure(error: unknown): Promise<void> {
@@ -97,10 +123,9 @@ async function reportFailure(error: unknown): Promise<void> {
 }
 
 export async function runTimerAction(action: keyof typeof actions): Promise<void> {
-  const { states, path, message }: TimerAction = actions[action];
   try {
-    await requireState(states);
-    await run("/usr/bin/open", ["-g", `session:///${path}`], { timeout: 10_000 });
+    const { path, message } = await prepareAction(action);
+    await openSession(path);
     await showHUD(`Session · ${message}`);
   } catch (error) {
     await reportFailure(error);
@@ -109,7 +134,7 @@ export async function runTimerAction(action: keyof typeof actions): Promise<void
 
 export async function adjustTimer(direction: "add" | "remove"): Promise<void> {
   try {
-    await requireState(["session", "session_end", "session_paused", "rest", "rest_end"]);
+    requireState(await readState(), ["session", "session_end", "session_paused", "rest", "rest_end"]);
     await runShortcut(shortcuts[direction]);
     const seconds = await readRemaining();
     await showHUD(`Session · ${remainingLabel(seconds)}`);
